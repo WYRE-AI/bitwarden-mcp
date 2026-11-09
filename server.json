@@ -1,0 +1,72 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.WYRE-AI/bitwarden-mcp",
+  "title": "Bitwarden",
+  "description": "Read-only MCP server for the Bitwarden Public API: org members, groups, collections, policies, event logs, and subscription.",
+  "repository": {
+    "url": "https://github.com/WYRE-AI/bitwarden-mcp",
+    "source": "github"
+  },
+  "version": "0.0.0",
+  "websiteUrl": "https://github.com/WYRE-AI/bitwarden-mcp",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/wyre-ai/bitwarden-mcp:0.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BITWARDEN_CLIENT_ID",
+          "description": "Organization API key client_id (starts with organization.; Admin Console > Settings > Organization info > View API key). Personal user. keys are rejected.",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "BITWARDEN_CLIENT_SECRET",
+          "description": "Organization API key client_secret.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "BITWARDEN_REGION",
+          "description": "Bitwarden cloud region: us (default) or eu. Self-hosted is not supported.",
+          "isRequired": false,
+          "default": "us",
+          "format": "string"
+        },
+        {
+          "name": "BITWARDEN_TOOL_TIERS",
+          "description": "Comma-separated tool tiers. Every tool is read-only, so the only valid value is read (the default). The X-Conduit-Tool-Tiers request header can only narrow this set.",
+          "isRequired": false,
+          "default": "read",
+          "format": "string"
+        },
+        {
+          "name": "MCP_TRANSPORT",
+          "description": "Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "isRequired": false,
+          "default": "stdio",
+          "format": "string"
+        },
+        {
+          "name": "AUTH_MODE",
+          "description": "Credential source: 'env' reads BITWARDEN_* locally; 'gateway' expects the X-Bitwarden-Client-Id / X-Bitwarden-Client-Secret / X-Bitwarden-Region headers from the WYRE MCP Gateway and never reads env.",
+          "isRequired": false,
+          "default": "env",
+          "format": "string"
+        },
+        {
+          "name": "LOG_LEVEL",
+          "description": "Log verbosity: debug, info, warn, error",
+          "isRequired": false,
+          "default": "info",
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
