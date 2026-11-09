@@ -78,7 +78,7 @@ All tools are tier `read`, and `read` is the default (`BITWARDEN_TOOL_TIERS=read
 | `CONDUIT_S2S_SECRET` | unset | Required for HTTP. 32+ characters, not a placeholder (`openssl rand -hex 32`). Never logged. |
 | `MCP_ALLOW_INSECURE_DEV` | unset | `1` = local development without S2S; binds 127.0.0.1 only. |
 | `BITWARDEN_REQUEST_TIMEOUT_MS` | `30000` | Upstream request timeout (max 120000). |
-| `BITWARDEN_MAX_RESPONSE_CHARS` | `60000` | Tool output cap (redacted first, then truncated). |
+| `BITWARDEN_MAX_RESPONSE_CHARS` | `60000` | Tool output cap (redacted first, then truncated; list pages drop items from the end and keep `continuationToken`). |
 | `BITWARDEN_MAX_UPSTREAM_BYTES` | `4194304` (4 MiB) | Upstream body cap, enforced while streaming (max 128 MiB). |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error`. Logs go to stderr and are redacted. |
 
@@ -107,7 +107,7 @@ docker compose up --build
 - Fixed upstream hosts per region; no base-URL override exists. Every built URL is checked to stay on the region's API origin at the expected `/public/...` path.
 - Redirects are never followed on the token or API request; any 3xx is an error.
 - Only `organization.` keys are accepted; key values are restricted to visible ASCII.
-- The client secret is redacted from tool output, tool errors, and logs by exact match (env and per-request gateway secret). Bearer tokens are redacted by pattern. Unexpected internal errors are reported generically.
+- The client secret is redacted from tool output, tool errors, and logs by exact match (env and per-request gateway secret). Bearer tokens and JWTs are redacted by pattern, in linear time. Unexpected internal errors are reported generically.
 - HTTP fails closed without a real `CONDUIT_S2S_SECRET`; S2S verification is the fleet's shared `s2s-verify.ts`.
 - Only arguments declared in a tool's schema reach the handler.
 - If an organization API key is exposed, the organization owner should rotate it under Admin Console > Settings > Organization info. The key's scope (`api.organization`) is full organization admin; there is no read-only scope.

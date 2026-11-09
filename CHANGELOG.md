@@ -8,6 +8,13 @@ Released versions are appended by semantic-release from Conventional Commits.
 
 ## [Unreleased]
 
+### Fixed
+
+- JWT redaction runs in linear time. The previous pattern was quadratic on runs such as `-eyJ-eyJ…`: a 256K-character field took about 17 seconds and blocked the event loop. A 4M-character field now takes about 10 ms.
+- JWTs glued to preceding text (`abc<jwt>`) or to the previous token's signature (`<jwt><jwt>`) are now fully redacted.
+- An oversized list page now drops `data` items from the end and keeps `continuationToken` whole, instead of cutting the JSON text (which could cut the cursor). If not even the first item fits, the page returns an empty `data` and a clearly marked text cut of that item in `first_item_truncated`.
+- An unparseable HTTP request target (e.g. `//h:99999/`) now gets a 400 response. It used to cause an unhandled promise rejection, which can end the process.
+
 ### Added
 
 - Read-only MCP server for the Bitwarden Public (Organization) API (WYREAI-436): stdio and stateless streamable HTTP (Conduit gateway) transports.
