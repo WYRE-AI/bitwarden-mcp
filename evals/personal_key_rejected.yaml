@@ -1,0 +1,14 @@
+name: a personal (user.) API key returns is_error in stdio without calling out
+server:
+  command: node
+  args: [dist/index.js]
+  env:
+    BITWARDEN_CLIENT_ID: user.00000000-0000-4000-8000-000000000000
+    BITWARDEN_CLIENT_SECRET: evalBwSecretNotReal0000aaaaBBBBcc
+assert:
+  tool: bitwarden_members_list
+  args: {}
+  expect:
+    is_error: true
+    contains: ["not a Bitwarden organization API key"]
+timeout: 30s

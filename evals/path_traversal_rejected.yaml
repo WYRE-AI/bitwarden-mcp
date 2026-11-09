@@ -1,0 +1,15 @@
+name: a path-traversal ID is rejected before any upstream call
+server:
+  command: node
+  args: [dist/index.js]
+  env:
+    BITWARDEN_CLIENT_ID: organization.00000000-0000-4000-8000-000000000000
+    BITWARDEN_CLIENT_SECRET: evalBwSecretNotReal0000aaaaBBBBcc
+assert:
+  tool: bitwarden_members_get
+  args:
+    memberId: "../groups"
+  expect:
+    is_error: true
+    contains: ["memberId"]
+timeout: 30s
