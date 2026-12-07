@@ -128,4 +128,4 @@ Tests mock `fetch`; nothing calls a Bitwarden host. `npm run smoke` starts the b
 
 ## License
 
-[MIT](LICENSE)
+[Apache-2.0](LICENSE)
