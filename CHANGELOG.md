@@ -26,6 +26,8 @@ Released versions are appended by semantic-release from Conventional Commits.
 
 ### Security
 
+
+- Bump vite to 7.3.8 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
 - Fixed upstream hosts per region; no base-URL setting or field exists. `X-Bitwarden-Base-Url` (self-hosted) is refused before any request, so a key is never sent to the wrong host. Built URLs are checked to stay on the region's API origin and path.
 - Path IDs must be GUIDs and are percent-encoded; traversal, separators, encoded characters, and control characters are refused. `policyType` must be a known PolicyType integer.
 - Redirects are never followed (`redirect: "manual"`; any 3xx is an error) on both the token and API requests.
