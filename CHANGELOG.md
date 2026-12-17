@@ -38,3 +38,8 @@ Released versions are appended by semantic-release from Conventional Commits.
 - Upstream bodies are capped at 4 MiB by default (`BITWARDEN_MAX_UPSTREAM_BYTES`).
 - CI installs dependencies with `npm ci --ignore-scripts`, and checkouts use `persist-credentials: false`.
 - HTTP transport keeps the fleet contract: `X-Gateway-S2S` verification, fail-closed `CONDUIT_S2S_SECRET` (32+ characters, no placeholders), `X-Conduit-Tool-Tiers` can only narrow the tool set (empty header = zero tools), 1 MiB request cap.
+
+### Changed
+
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
+
